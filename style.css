@@ -1,0 +1,181 @@
+/* --- VARIABLES --- */
+:root {
+  --card-w: 520px;
+  --card-h: 320px;
+  --accent: #e91e63;
+}
+
+/* --- RESET --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; }
+
+/* --- BODY + NỀN GRADIENT ĐỘNG --- */
+body {
+  display: flex; justify-content:center; align-items:center;
+  background: linear-gradient(120deg, #fff5f8, #fff9e6);
+  background-size: 400% 400%;
+  animation: bgGradient 20s ease infinite;
+  position: relative;
+}
+@keyframes bgGradient {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* --- THIỆP --- */
+.card {
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1500px;
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow 0.5s;
+  border-radius: 8px;
+  z-index: 2;
+  box-shadow: 0 0 15px 3px rgba(255,230,180,0.5);
+}
+.card.open {
+  box-shadow: 0 0 30px 10px rgba(255,220,150,0.6),0 0 50px 20px rgba(255,230,180,0.4);
+}
+.inner-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* --- CÁNH THIỆP --- */
+.half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: 6px;
+  transform-origin: center;
+  transition: transform 1s cubic-bezier(0.45,0,0.15,1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.half.left {
+  left:0;
+  transform-origin:left center;
+  background: linear-gradient(160deg,#ffb6c1,#ffc0cb,#fff0f5);
+  background-size:200% 200%;
+  animation: shiftLeft 6s ease-in-out infinite alternate;
+}
+.half.right {
+  right:0;
+  transform-origin:right center;
+  background: linear-gradient(200deg,#ffe1a8,#ffd7ba,#fff5e1);
+  background-size:200% 200%;
+  animation: shiftRight 7s ease-in-out infinite alternate;
+}
+@keyframes shiftLeft{0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+@keyframes shiftRight{0%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+.card.open .half.left{transform:rotateY(-155deg);}
+.card.open .half.right{transform:rotateY(155deg);}
+
+/* --- CHỮ BÌA --- */
+.half .label {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  color: #b22222;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.7);
+  transform: translateZ(40px);
+  overflow: hidden;
+}
+
+/* ÁNH SÁNG CHẠM NHẸ KHI HOVER CÁNH THIỆP */
+.half::after {
+  content:'';
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.half.hoverEffect::after{opacity:0.25; transform:scale(1.1);}
+
+/* --- NỘI DUNG --- */
+.inside {
+  position: absolute;
+  inset: 12px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid rgba(240,160,180,0.5);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+  padding: 36px 28px;
+  transform: scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  z-index: 2;
+}
+.card.open .inside {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  animation: fadeSlideIn 1s ease-out;
+}
+@keyframes fadeSlideIn{
+  from{opacity:0; transform:translateY(15px) scale(0.95);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+.inside h1{color: var(--accent); margin-bottom:12px; font-size:1.5rem; font-weight:700;}
+.inside p{color:#444; line-height:1.6; font-size:1rem; text-align:justify; text-indent:1.2em;}
+.signature{margin-top:18px; color:#007bff; font-style:italic; font-weight:600; text-align:right;}
+
+/* --- GỢI Ý --- */
+.hint{position:absolute; bottom:-50px; left:50%; transform:translateX(-50%);
+color:#555; font-weight:bold; animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{opacity:0.4;}50%{opacity:1;}100%{opacity:0.4;}}
+
+/* --- HOA/TIM RƠI NGOÀI THIỆP --- */
+.falling {
+  position: fixed;
+  top: -4vh;
+  font-size: 18px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fallPath linear forwards;
+  z-index: 0;
+}
+@keyframes fallPath {
+  0%{transform:translate(0,-10vh) rotate(0deg);opacity:1;}
+  100%{transform:translate(20vw,110vh) rotate(360deg);opacity:0;}
+}
+
+/* --- ICON TRƯỜNG HỌC RƠI --- */
+.school-icon {
+  position: fixed;
+  font-size: 18px;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 0;
+  animation: floatIcon linear forwards;
+}
+@keyframes floatIcon {
+  0%{transform:translateY(-5vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width:600px) {
+  :root { --card-w:360px; --card-h:220px; }
+  .inside { padding:20px; }
+  .half .label { font-size:1rem; }
+}

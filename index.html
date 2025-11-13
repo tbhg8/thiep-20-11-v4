@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp Chúc Mừng 20/11</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="inner-card">
+    <div class="half left"><div class="label">🌸 20 / 11 🌸</div></div>
+    <div class="half right"><div class="label">💌 Ngày Nhà Giáo Việt Nam 💌</div></div>
+    <div class="inside">
+      <h1>Chào Mừng Ngày Nhà Giáo Việt Nam</h1>
+      <p>Xin gửi lời tri ân sâu sắc đến Thầy Cô – những người đã tận tâm gieo hạt tri thức và nuôi dưỡng ước mơ cho bao thế hệ học trò.  
+      Kính chúc Thầy Cô luôn mạnh khỏe, hạnh phúc và tràn đầy yêu thương!</p>
+      <div class="signature">— Đỗ Minh Đức —</div>
+    </div>
+  </div>
+</div>
+
+<div class="hint">👉 Nhấp để mở / đóng thiệp 👈</div>
+
+<script>
+const card=document.getElementById('card');
+let animating=false;
+
+card.addEventListener('click',()=>{
+  if(animating) return;
+  animating=true;
+  card.classList.toggle('open');
+  setTimeout(()=> animating=false,900);
+});
+
+/* Hoa/tim rơi */
+const MAX_FALL=12; let active=0;
+function createFalling(){
+  if(active>=MAX_FALL) return;
+  active++;
+  const el=document.createElement('div');
+  el.className='falling';
+  el.textContent=['🌸','💮','🌺','🌷','💖','⭐'][Math.floor(Math.random()*6)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.animationDuration=6+Math.random()*5+'s';
+  el.style.fontSize=(14+Math.random()*14)+'px';
+  el.style.opacity=0.8;
+  document.body.appendChild(el);
+  el.addEventListener('animationend',()=>{el.remove();active--;});
+}
+setInterval(createFalling,900);
+
+/* Icon trường học rơi */
+const icons=['📚','✏️','🎓','🖍️','📝'];
+function createSchoolIcon(){
+  const el=document.createElement('div');
+  el.className='school-icon';
+  el.textContent=icons[Math.floor(Math.random()*icons.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(16+Math.random()*12)+'px';
+  el.style.animationDuration=8+Math.random()*5+'s';
+  document.body.appendChild(el);
+  el.addEventListener('animationend',()=>{el.remove();});
+}
+setInterval(createSchoolIcon,1200);
+
+/* Hover lấp lánh cánh thiệp */
+const halves = card.querySelectorAll('.half');
+card.addEventListener('mousemove', e=>{
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  halves.forEach(h=>{
+    const hx = h.offsetLeft + h.offsetWidth/2;
+    const hy = h.offsetTop + h.offsetHeight/2;
+    const dx = x-hx;
+    const dy = y-hy;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const intensity = Math.max(0, 1 - dist/300);
+    if(intensity>0) h.classList.add('hoverEffect');
+    else h.classList.remove('hoverEffect');
+  });
+});
+</script>
+
+</body>
+</html>
